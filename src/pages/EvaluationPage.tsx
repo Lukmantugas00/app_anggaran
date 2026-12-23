@@ -230,32 +230,41 @@ export function EvaluationPage() {
       )}
 
       {data && tab === 'Kesesuaian Program' && (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-          <table className="w-full min-w-[640px] text-left text-xs">
-            <thead>
-              <tr className="text-slate-500">
-                <th className={cell}>Keterangan</th>
-                {DOCUMENTS.map((d) => (
-                  <th key={d.id} className={cell}>{d.label}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {MEASURES.map((m) => (
-                <tr key={m.id}>
-                  <td className={`${cell} font-semibold`}>{m.label}</td>
-                  {DOCUMENTS.map((d) => {
-                    const key = `${d.id}_${m.id}`;
-                    return (
-                      <td key={d.id} className={cell}>
-                        <input type="number" min={0} disabled={!canEdit} aria-label={`${m.label} ${d.label}`} value={data.kesesuaian[key] ?? ''} onChange={(e) => patch({ kesesuaian: { ...data.kesesuaian, [key]: toNumber(e.target.value) } })} className={input} />
-                      </td>
-                    );
-                  })}
+        <div className="space-y-2">
+          <p className="text-[11px] text-slate-500">KUA-PPAS dan R.APBD mengikuti data usulan yang disetujui. RKPD diisi manual.</p>
+          <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+            <table className="w-full min-w-[640px] text-left text-xs">
+              <thead>
+                <tr className="text-slate-500">
+                  <th className={cell}>Keterangan</th>
+                  {DOCUMENTS.map((d) => (
+                    <th key={d.id} className={cell}>{d.label}{d.id !== 'rkpd' ? <span className="ml-1 font-normal text-slate-400">(otomatis)</span> : ''}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {MEASURES.map((m) => (
+                  <tr key={m.id}>
+                    <td className={`${cell} font-semibold`}>{m.label}</td>
+                    {DOCUMENTS.map((d) => {
+                      const key = `${d.id}_${m.id}`;
+                      const auto = d.id !== 'rkpd';
+                      const val = data.kesesuaian[key] ?? '';
+                      return (
+                        <td key={d.id} className={cell}>
+                          {auto ? (
+                            <span className="block px-2 py-1 text-xs text-slate-800">{val === '' ? '-' : m.id === 'pagu' ? formatRupiah(Number(val)) : Number(val).toLocaleString('id-ID')}</span>
+                          ) : (
+                            <input type="number" min={0} disabled={!canEdit} aria-label={`${m.label} ${d.label}`} value={val} onChange={(e) => patch({ kesesuaian: { ...data.kesesuaian, [key]: toNumber(e.target.value) } })} className={input} />
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

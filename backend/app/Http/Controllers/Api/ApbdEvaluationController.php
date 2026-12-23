@@ -91,12 +91,33 @@ class ApbdEvaluationController extends Controller
                 ])->all();
         }
 
+        $entries = BudgetEntry::query()->where('tahun', $tahun)->where('status', 'Disetujui');
+        $kesesuaianData = [
+            'kua_program' => (clone $entries)->whereNotNull('program_id')->distinct('program_id')->count('program_id'),
+            'kua_kegiatan' => (clone $entries)->whereNotNull('kegiatan_id')->distinct('kegiatan_id')->count('kegiatan_id'),
+            'kua_subkegiatan' => (clone $entries)->whereNotNull('subkegiatan_id')->distinct('subkegiatan_id')->count('subkegiatan_id'),
+            'kua_pagu' => (int) (clone $entries)->sum('kua_ppas_subkegiatan'),
+            'rapbd_program' => (clone $entries)->whereNotNull('program_id')->distinct('program_id')->count('program_id'),
+            'rapbd_kegiatan' => (clone $entries)->whereNotNull('kegiatan_id')->distinct('kegiatan_id')->count('kegiatan_id'),
+            'rapbd_subkegiatan' => (clone $entries)->whereNotNull('subkegiatan_id')->distinct('subkegiatan_id')->count('subkegiatan_id'),
+            'rapbd_pagu' => (int) (clone $entries)->sum('rapbd_subkegiatan'),
+        ];
+
+        $stored = $evaluation?->kesesuaian ?? [];
+        // RKPD stays manual (no RKPD source in system); KUA/RAPBD follow real data.
+        $kesesuaian = array_merge($kesesuaianData, array_intersect_key($stored, array_flip(['rkpd_program', 'rkpd_kegiatan', 'rkpd_subkegiatan', 'rkpd_pagu'])));
+
+        $totalBelanja = $evaluation?->total_belanja;
+        if ($totalBelanja === null) {
+            $totalBelanja = (int) BudgetEntry::query()->where('tahun', $tahun)->where('status', 'Disetujui')->sum('rapbd_subkegiatan');
+        }
+
         return [
             'tahun' => $tahun,
             'daerah' => $evaluation?->daerah,
-            'total_belanja' => $evaluation?->total_belanja,
+            'total_belanja' => $totalBelanja,
             'prioritas' => $prioritas,
-            'kesesuaian' => (object) ($evaluation?->kesesuaian ?? []),
+            'kesesuaian' => (object) $kesesuaian,
             'tahapan' => $evaluation?->tahapan ?? [],
         ];
     }
