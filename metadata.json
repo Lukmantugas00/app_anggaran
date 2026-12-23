@@ -1,0 +1,6 @@
+{
+  "name": "[ NAMA APLIKASI ] — RAPBD/RKA Perubahan 2026",
+  "description": "Sistem Informasi Prioritas Pembangunan dan Anggaran Daerah (RAPBD/RKA Perubahan 2026).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

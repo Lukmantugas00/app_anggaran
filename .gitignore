@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local tooling / scratch
+.claude/
+.aistudio/
+.playwright-mcp/
+vite.log
+_chk.php
+_parse_sheets.py
+composer-setup.php
