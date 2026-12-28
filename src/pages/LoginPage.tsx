@@ -79,12 +79,10 @@ export function LoginPage() {
         <div className="relative z-10 my-10 flex flex-col gap-8 lg:my-auto">
           <div className="flex flex-col gap-4">
             <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight text-white lg:text-[40px] lg:leading-[48px]">
-              Pengelolaan Prioritas Pembangunan dan Perubahan Anggaran Daerah
+              {config.appName}
             </h2>
             <p className="max-w-prose text-pretty text-base leading-relaxed text-[#D6E4FF]">
-              Platform terintegrasi untuk penyelarasan Prioritas Nasional, Provinsi, dan Kabupaten
-              terhadap Program, Kegiatan, Subkegiatan, serta perbandingan pagu KUA PPAS dan
-              RAPBD/RKA Perubahan {config.fiscalYear}.
+              {config.appSubtitle}
             </p>
           </div>
 
