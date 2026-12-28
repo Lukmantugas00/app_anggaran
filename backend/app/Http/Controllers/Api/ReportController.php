@@ -70,7 +70,7 @@ class ReportController extends Controller
                 'level' => $level,
                 'tahun' => $tahun,
                 'status_scope' => $scope,
-                'opd_id' => $request->user()->role_id === 'OPERATOR' ? $request->user()->opd_id : ($validated['opd_id'] ?? null),
+                'opd_id' => $validated['opd_id'] ?? null,
             ],
         ]);
     }
@@ -80,7 +80,6 @@ class ReportController extends Controller
      */
     protected function scopedEntries(Request $request, string $tahun, string $scope, ?int $opdId): Builder
     {
-        $user = $request->user();
         $query = BudgetEntry::query()->where('tahun', $tahun);
 
         match ($scope) {
@@ -89,9 +88,7 @@ class ReportController extends Controller
             default => null,
         };
 
-        if ($user->role_id === 'OPERATOR') {
-            $user->opd_id ? $query->where('opd_id', $user->opd_id) : $query->whereRaw('1 = 0');
-        } elseif ($opdId) {
+        if ($opdId) {
             $query->where('opd_id', $opdId);
         }
 

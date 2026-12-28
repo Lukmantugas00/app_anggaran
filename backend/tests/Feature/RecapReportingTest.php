@@ -255,19 +255,17 @@ class RecapReportingTest extends TestCase
 
     // ------------------------------------------------------------------ access
 
-    public function test_operator_only_sees_own_opd_everywhere(): void
+    public function test_operator_sees_same_recap_and_reports_as_admin(): void
     {
         Sanctum::actingAs($this->user('operator')); // SKPD 1
 
         $this->getJson('/api/v1/recap/opd?tahun=2026&opd_id=2')
             ->assertOk()
-            ->assertJsonPath('total', 1)
-            ->assertJsonPath('data.0.id', 1)
-            ->assertJsonPath('totals.rapbd_perubahan', 520000);
+            ->assertJsonPath('data.0.id', 2)
+            ->assertJsonPath('totals.rapbd_perubahan', 50000);
 
         $this->getJson('/api/v1/dashboard/summary?tahun=2026')->assertOk()->assertJsonPath('data.nominal.rapbd_subkegiatan', 520000);
-        $this->getJson('/api/v1/reports/preview?type=perbandingan&tingkat=usulan&tahun=2026&status=semua')->assertOk()->assertJsonPath('total', 3);
-        $this->getJson('/api/v1/recap/hierarki?tahun=2026&opd_id=2')->assertOk()->assertJsonPath('data.0.id', 1);
+        $this->getJson('/api/v1/reports/preview?type=perbandingan&tingkat=usulan&tahun=2026&status=semua')->assertOk()->assertJsonPath('total', 5);
     }
 
     public function test_reports_require_authentication_and_known_type(): void

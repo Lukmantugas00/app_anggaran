@@ -108,7 +108,7 @@ class ReportApiTest extends TestCase
         $this->assertSame(3, $count('semua'));
     }
 
-    public function test_operator_rekap_is_limited_to_own_opd(): void
+    public function test_operator_rekap_can_query_any_opd(): void
     {
         $otherOpd = Opd::where('id', '!=', $this->user('operator')->opd_id)->firstOrFail();
         $this->makeEntry();
@@ -119,7 +119,7 @@ class ReportApiTest extends TestCase
         $this->getJson("/api/v1/reports/rekap?level=perbandingan&tahun=2026&opd_id={$otherOpd->id}")
             ->assertOk()
             ->assertJsonCount(1, 'data')
-            ->assertJsonPath('meta.opd_id', $this->user('operator')->opd_id);
+            ->assertJsonPath('meta.opd_id', (string) $otherOpd->id);
     }
 
     public function test_validation_report_includes_auto_check_result(): void
