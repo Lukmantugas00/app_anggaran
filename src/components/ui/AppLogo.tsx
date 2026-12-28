@@ -6,7 +6,7 @@ import React, { useState } from 'react';
  */
 const EMBLEM_URL = `${import.meta.env.BASE_URL}lambang.png?v=20261228`;
 
-export function AppLogo({ size = 36 }: { size?: number }) {
+export function AppLogo({ size = 44 }: { size?: number }) {
   const [emblemMissing, setEmblemMissing] = useState(false);
 
   if (!emblemMissing) {

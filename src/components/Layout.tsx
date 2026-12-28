@@ -247,7 +247,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Sidebar Brand Top */}
         <div className="flex h-16 items-center justify-between border-b border-slate-700/60 px-4">
           <div className="flex min-w-0 items-center gap-3">
-            <AppLogo size={34} />
+            <AppLogo size={46} />
             {!isMini && (
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold tracking-tight text-white">
@@ -441,7 +441,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </button>
 
             <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
-              <AppLogo size={30} />
+              <AppLogo size={40} />
               <span className="truncate text-sm font-bold text-slate-900">
                 {config.appName}
               </span>

@@ -69,7 +69,7 @@ export function LoginPage() {
         <div className="pointer-events-none absolute inset-0 bg-[#0B1D42]/60" aria-hidden="true" />
 
         <header className="relative z-10 flex items-center gap-4">
-          <AppLogo size={48} />
+          <AppLogo size={64} />
           <div>
             <h1 className="text-base font-bold leading-tight text-white">{config.appName}</h1>
             <p className="text-xs font-semibold text-[#D6E4FF]">{config.appSubtitle}</p>
