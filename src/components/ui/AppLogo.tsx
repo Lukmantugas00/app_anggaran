@@ -4,7 +4,7 @@ import React, { useState } from 'react';
  * Lambang daerah: taruh berkas resminya di `backend/public/lambang.png`.
  * Selama berkas belum ada, dipakai lambang pengganti.
  */
-const EMBLEM_URL = `${import.meta.env.BASE_URL}lambang.png`;
+const EMBLEM_URL = `${import.meta.env.BASE_URL}lambang.png?v=20261228`;
 
 export function AppLogo({ size = 36 }: { size?: number }) {
   const [emblemMissing, setEmblemMissing] = useState(false);
@@ -13,12 +13,10 @@ export function AppLogo({ size = 36 }: { size?: number }) {
     return (
       <img
         src={EMBLEM_URL}
-        width={size}
-        height={size}
         alt=""
         onError={() => setEmblemMissing(true)}
         className="shrink-0 object-contain"
-        style={{ width: size, height: size }}
+        style={{ width: 'auto', height: size }}
       />
     );
   }

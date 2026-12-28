@@ -644,13 +644,13 @@ export function BudgetListPage({ mode }: BudgetListPageProps) {
                   </th>
                   {tableView === 'full' ? (
                     <>
-                      <th className="px-3 py-3 font-semibold w-52">Program</th>
-                      <th className="px-3 py-3 font-semibold w-52">Kegiatan</th>
-                      <th className="px-3 py-3 font-semibold w-56">Subkegiatan</th>
+                      <th className="px-3 py-3 font-semibold w-52">Uraian Program</th>
+                      <th className="px-3 py-3 font-semibold w-52">Uraian Kegiatan</th>
+                      <th className="px-3 py-3 font-semibold w-56">Uraian Sub Kegiatan</th>
                     </>
                   ) : (
                     <th className="px-3 py-3 font-semibold min-w-[240px]">
-                      Subkegiatan & Program
+                      Uraian Sub Kegiatan / Program
                     </th>
                   )}
                   <th className="px-3 py-3 font-semibold text-right w-36">
@@ -1145,17 +1145,17 @@ export function BudgetListPage({ mode }: BudgetListPageProps) {
 
             <div className="space-y-2 rounded border border-slate-200 p-3">
               <p>
-                <span className="font-semibold text-slate-600">Program:</span>{' '}
+                <span className="font-semibold text-slate-600">Uraian Program:</span>{' '}
                 {lookup.getProg(detailEntry.programId)?.nama} (Indikator:{' '}
                 {lookup.getInd(detailEntry.indikatorProgramId)?.nama})
               </p>
               <p>
-                <span className="font-semibold text-slate-600">Kegiatan:</span>{' '}
+                <span className="font-semibold text-slate-600">Uraian Kegiatan:</span>{' '}
                 {lookup.getKeg(detailEntry.kegiatanId)?.nama} (Indikator:{' '}
                 {lookup.getInd(detailEntry.indikatorKegiatanId)?.nama})
               </p>
               <p>
-                <span className="font-semibold text-slate-600">Subkegiatan:</span>{' '}
+                <span className="font-semibold text-slate-600">Uraian Sub Kegiatan:</span>{' '}
                 {lookup.getSub(detailEntry.subkegiatanId)?.nama} (Indikator:{' '}
                 {lookup.getInd(detailEntry.indikatorSubkegiatanId)?.nama})
               </p>
@@ -1168,7 +1168,7 @@ export function BudgetListPage({ mode }: BudgetListPageProps) {
                     <th className="px-3 py-2 text-left font-semibold">Jenis Pagu</th>
                     <th className="px-3 py-2 text-right font-semibold">Program</th>
                     <th className="px-3 py-2 text-right font-semibold">Kegiatan</th>
-                    <th className="px-3 py-2 text-right font-semibold">Subkegiatan</th>
+                    <th className="px-3 py-2 text-right font-semibold">Sub Kegiatan</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-tabular">

@@ -34,7 +34,6 @@ class RolePermissionSeeder extends Seeder
             'budget.update',
             'budget.delete',
             'budget.submit',
-            'budget.import',
             'rekap.view',
             'report.view',
             'notification.view',
