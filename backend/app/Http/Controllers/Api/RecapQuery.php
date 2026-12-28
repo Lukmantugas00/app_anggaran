@@ -97,9 +97,6 @@ class RecapQuery
         foreach (array_keys(self::FILTER_COLUMNS) as $key) {
             $filters[$key] = isset($validated[$key]) ? (int) $validated[$key] : null;
         }
-        if ($user->role_id === 'OPERATOR') {
-            $filters['opd_id'] = $user->opd_id ? (int) $user->opd_id : -1;
-        }
 
         return new self($user, $filters);
     }
@@ -133,7 +130,7 @@ class RecapQuery
     public function narrowed(): bool
     {
         foreach (array_keys(self::FILTER_COLUMNS) as $key) {
-            if (($this->filters[$key] ?? null) !== null && ! ($key === 'opd_id' && $this->user->role_id === 'OPERATOR')) {
+            if (($this->filters[$key] ?? null) !== null) {
                 return true;
             }
         }
@@ -738,7 +735,7 @@ class RecapQuery
         $query = $model::withTrashed();
         if ($onlyId !== null) {
             $query->whereKey($onlyId);
-        } elseif ($this->narrowed() || $this->user->role_id === 'OPERATOR') {
+        } elseif ($this->narrowed()) {
             $query->whereIn('id', $referencedIds->all());
         } else {
             $query->where(fn ($q) => $q->where(fn ($y) => $y->where('tahun', $this->filters['tahun'])->whereNull('deleted_at'))

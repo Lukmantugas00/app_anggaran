@@ -90,7 +90,7 @@ export function RecapitulationPage({ activeTab, onChangeTab }: RecapitulationPag
   const [exporting, setExporting] = useState<'xlsx' | 'pdf' | null>(null);
   const [exportError, setExportError] = useState('');
   const debouncedSearch = useDebouncedValue(search);
-  const isOperator = currentUser?.role === 'OPERATOR';
+  const isOperator = false;
 
   // The app-wide year selector drives the Tahun filter.
   useEffect(() => {
