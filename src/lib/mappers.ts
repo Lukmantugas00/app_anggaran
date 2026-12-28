@@ -47,7 +47,7 @@ const relationName = (value: unknown): string => {
 
 export const DEFAULT_CONFIG: AppConfig = {
   appName: 'RAPBD/RKA Perubahan',
-  appSubtitle: 'Sistem Informasi Prioritas Pembangunan dan Anggaran Daerah',
+  appSubtitle: 'Sistem Informasi Prioritas Pembangunan dan Perubahan Anggaran Daerah',
   instansiName: '',
   fiscalYear: String(new Date().getFullYear()),
   opdEnabled: true,

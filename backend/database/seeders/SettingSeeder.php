@@ -11,7 +11,7 @@ class SettingSeeder extends Seeder
     {
         $settings = [
             ['key' => 'app_name', 'value' => '[ NAMA APLIKASI ]'],
-            ['key' => 'app_subtitle', 'value' => 'Sistem Informasi Prioritas Pembangunan dan Anggaran Daerah'],
+            ['key' => 'app_subtitle', 'value' => 'Sistem Informasi Prioritas Pembangunan dan Perubahan Anggaran Daerah'],
             ['key' => 'instansi_name', 'value' => 'Pemerintah Daerah Kabupaten, Bappeda & BPKAD'],
             ['key' => 'fiscal_year', 'value' => '2026'],
             ['key' => 'opd_enabled', 'value' => true],

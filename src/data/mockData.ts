@@ -17,7 +17,7 @@ import {
 
 export const INITIAL_CONFIG: AppConfig = {
   appName: '[ NAMA APLIKASI ]',
-  appSubtitle: 'Sistem Informasi Prioritas Pembangunan dan Anggaran Daerah',
+  appSubtitle: 'Sistem Informasi Prioritas Pembangunan dan Perubahan Anggaran Daerah',
   instansiName: 'Pemerintah Daerah Kabupaten, Bappeda & BPKAD',
   fiscalYear: '2026',
   opdEnabled: true,
