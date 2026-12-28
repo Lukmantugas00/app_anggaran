@@ -97,8 +97,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           { id: 'data-input', label: 'Input Data Baru' },
           { id: 'data-list', label: 'Daftar Data' },
           { id: 'data-draft', label: 'Draft' },
-          { id: 'data-import', label: 'Import Excel' },
-          { id: 'data-import-history', label: 'Riwayat Import' },
         ],
       },
       {

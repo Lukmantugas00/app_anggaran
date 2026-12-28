@@ -12,7 +12,7 @@ const ROUTE_PERMISSIONS: Array<[(route: ActiveRoute) => boolean, string[]]> = [
   [(r) => r === 'data-input' || r === 'data-draft', ['budget.create']],
   [(r) => r === 'data-list', ['budget.view']],
   [(r) => r === 'data-import', ['budget.import']],
-  [(r) => r === 'data-import-history', ['budget.import', 'user.manage']],
+  [(r) => r === 'data-import-history', ['budget.import']],
   [(r) => r === 'verif-auto' || r === 'verif-menunggu', ['budget.verify']],
   [
     (r) => r === 'verif-pengajuan' || r === 'verif-dikembalikan' || r === 'verif-disetujui',
