@@ -35,7 +35,6 @@ export function RecapFilterBar({
   hideStatus?: boolean;
 }) {
   const {
-    currentUser,
     config,
     tahunAnggaran,
     setViewFiscalYear,
@@ -47,7 +46,6 @@ export function RecapFilterBar({
     kegiatanList,
     subkegiatanList,
   } = useApp();
-  const isOperator = currentUser?.role === 'OPERATOR';
   const year = value.tahun;
   const ofYear = <T extends { tahun?: string }>(rows: T[]) => rows.filter((r) => !r.tahun || r.tahun === year);
 
@@ -58,8 +56,7 @@ export function RecapFilterBar({
 
   const pps = ofYear(prioritasProvinsi).filter((p) => !value.pnId || !p.parentId || p.parentId === value.pnId);
   const pks = ofYear(prioritasKabupaten).filter((p) => !value.ppId || !p.parentId || p.parentId === value.ppId);
-  const opdScope = isOperator ? currentUser?.opdId ?? '' : value.opdId;
-  const programs = ofYear(programList).filter((p) => !opdScope || p.opdId === opdScope);
+  const programs = ofYear(programList).filter((p) => !value.opdId || p.opdId === value.opdId);
   const kegiatans = ofYear(kegiatanList).filter((k) => (value.programId ? k.programId === value.programId : programs.some((p) => p.id === k.programId)));
   const subs = ofYear(subkegiatanList).filter((s) => (value.kegiatanId ? s.kegiatanId === value.kegiatanId : kegiatans.some((k) => k.id === s.kegiatanId)));
 
@@ -100,20 +97,14 @@ export function RecapFilterBar({
         )}
         <label className="text-[11px] font-semibold text-slate-600">
           SKPD
-          {isOperator ? (
-            <select className={selectCls} disabled value="">
-              <option value="">{opdList.find((o) => o.id === currentUser?.opdId)?.nama || 'SKPD sendiri'}</option>
-            </select>
-          ) : (
-            <select className={selectCls} value={value.opdId} onChange={(e) => set({ opdId: e.target.value, programId: '', kegiatanId: '', subkegiatanId: '' })}>
-              <option value="">Semua SKPD</option>
-              {opdList.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.nama}
-                </option>
-              ))}
-            </select>
-          )}
+          <select className={selectCls} value={value.opdId} onChange={(e) => set({ opdId: e.target.value, programId: '', kegiatanId: '', subkegiatanId: '' })}>
+            <option value="">Semua SKPD</option>
+            {opdList.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.nama}
+              </option>
+            ))}
+          </select>
         </label>
         <label className="text-[11px] font-semibold text-slate-600">
           Prioritas Nasional

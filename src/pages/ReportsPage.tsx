@@ -48,7 +48,7 @@ const REPORT_TYPES: { id: ReportType; title: string; subtitle: string; tingkat?:
 const PER_PAGE = 50;
 
 export function ReportsPage() {
-  const { config, currentUser, budgetVersion } = useApp();
+  const { config, budgetVersion } = useApp();
   const [type, setType] = useState<ReportType>('opd_semua');
   const [tingkat, setTingkat] = useState<Record<string, string>>({ prioritas: 'nasional', perbandingan: 'subkegiatan' });
   const [filters, setFilters] = useState<RecapFilters>(() => emptyFilters(config.fiscalYear));
@@ -57,7 +57,7 @@ export function ReportsPage() {
   const [exportError, setExportError] = useState('');
 
   const meta = REPORT_TYPES.find((r) => r.id === type)!;
-  const needsOpd = type === 'opd_detail' && !filters.opdId && currentUser?.role !== 'OPERATOR';
+  const needsOpd = type === 'opd_detail' && !filters.opdId;
 
   useEffect(() => {
     if (config.fiscalYear !== filters.tahun) setFilters(emptyFilters(config.fiscalYear, filters.status));
