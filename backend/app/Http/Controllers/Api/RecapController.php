@@ -183,7 +183,10 @@ class RecapController extends Controller
         $settings = Setting::whereIn('key', ['instansi_name', 'app_name', 'app_subtitle', 'kop_line1', 'kop_line2', 'kop_line3'])->pluck('value', 'key');
         $clean = fn ($v, string $fallback) => is_string($v) && $v !== '' ? trim($v, '"') : $fallback;
 
-        $logo = public_path('lambang.png');
+        $logo = public_path('logo_kop.png');
+        if (! is_file($logo)) {
+            $logo = public_path('lambang.png');
+        }
 
         return [
             'instansi' => $clean($settings['instansi_name'] ?? null, 'Pemerintah Daerah'),
