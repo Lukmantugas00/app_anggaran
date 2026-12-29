@@ -133,6 +133,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         icon: FileText,
         children: [
           { id: 'laporan-anggaran', label: 'Laporan Anggaran' },
+          { id: 'laporan-kua', label: 'Laporan KUA' },
+          { id: 'laporan-ppas', label: 'Laporan PPAS' },
           { id: 'laporan-evaluasi', label: 'Evaluasi APBD' },
         ],
       },

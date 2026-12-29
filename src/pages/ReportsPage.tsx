@@ -47,9 +47,9 @@ const REPORT_TYPES: { id: ReportType; title: string; subtitle: string; tingkat?:
 
 const PER_PAGE = 50;
 
-export function ReportsPage() {
+export function ReportsPage({ initialType = 'opd_semua' }: { initialType?: ReportType } = {}) {
   const { config, budgetVersion } = useApp();
-  const [type, setType] = useState<ReportType>('opd_semua');
+  const [type, setType] = useState<ReportType>(initialType);
   const [tingkat, setTingkat] = useState<Record<string, string>>({ prioritas: 'nasional', perbandingan: 'subkegiatan' });
   const [filters, setFilters] = useState<RecapFilters>(() => emptyFilters(config.fiscalYear));
   const [page, setPage] = useState(1);

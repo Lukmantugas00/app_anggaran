@@ -151,6 +151,9 @@ function AppRouter() {
 
       case 'laporan-evaluasi':
         return <EvaluationPage />;
+      case 'laporan-kua':
+      case 'laporan-ppas':
+        return <ReportsPage initialType="perbandingan" />;
       case 'laporan-anggaran':
         return <ReportsPage />;
 
