@@ -129,9 +129,9 @@ class RecapExcel
             $drawing = new Drawing;
             $drawing->setName('Logo');
             $drawing->setPath($identity['logo_path']);
-            $drawing->setHeight(58);
+            $drawing->setHeight(74);
             $drawing->setCoordinates('A1');
-            $drawing->setOffsetX(4);
+            $drawing->setOffsetX(6);
             $drawing->setOffsetY(2);
             $drawing->setWorksheet($sheet);
         }
@@ -329,9 +329,9 @@ class RecapExcel
             $drawing = new Drawing;
             $drawing->setName('Logo');
             $drawing->setPath($identity['logo_path']);
-            $drawing->setHeight(58);
+            $drawing->setHeight(74);
             $drawing->setCoordinates('A1');
-            $drawing->setOffsetX(4);
+            $drawing->setOffsetX(6);
             $drawing->setOffsetY(2);
             $drawing->setWorksheet($sheet);
         }
@@ -542,9 +542,9 @@ class RecapExcel
             $drawing = new Drawing;
             $drawing->setName('Logo');
             $drawing->setPath($identity['logo_path']);
-            $drawing->setHeight(58);
+            $drawing->setHeight(74);
             $drawing->setCoordinates('A1');
-            $drawing->setOffsetX(4);
+            $drawing->setOffsetX(6);
             $drawing->setOffsetY(2);
             $drawing->setWorksheet($sheet);
         }

@@ -30,9 +30,9 @@
         .kop { border-bottom: 3px double #0f172a; padding-bottom: 6px; margin-bottom: 8px; }
         .kop-table { width: 100%; border-collapse: collapse; }
         .kop-table td { vertical-align: middle; }
-        .kop-logo { width: 72px; text-align: center; }
-        .kop-logo img { width: 58px; height: auto; }
-        .kop-text { text-align: center; padding-right: 72px; }
+        .kop-logo { width: 96px; text-align: center; }
+        .kop-logo img { width: 82px; height: auto; }
+        .kop-text { text-align: center; padding-right: 96px; }
         .kop-line1 { font-size: 12pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.3px; }
         .kop-line2 { font-size: 12pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.2px; margin-top: 1px; }
         .kop-line3 { font-size: 7.2pt; margin-top: 3px; color: #1e293b; }
